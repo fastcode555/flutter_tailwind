@@ -458,7 +458,9 @@ class _InputState extends State<Input> {
       onFieldSubmitted: widget.onSubmitted,
       onTapOutside: widget.onTapOutside,
       inputFormatters: widget.inputFormatters,
-      contextMenuBuilder: Input.defaultContextMenuBuilder,
+      // Passing null explicitly disables the menu entirely (no Paste on right-click/long-press),
+      // so fall back to Flutter's own toolbar as documented on [defaultContextMenuBuilder].
+      contextMenuBuilder: Input.defaultContextMenuBuilder ?? _systemContextMenu,
       decoration: InputDecoration(
         prefixIconConstraints: widget.prefixIconConstraints ??
             cfg.prefixIconConstraints ??
@@ -560,6 +562,9 @@ class _InputState extends State<Input> {
     _controller.removeListener(_listenTextChanged);
     _focusNode.removeListener(_focusChanged);
   }
+
+  static Widget _systemContextMenu(BuildContext context, EditableTextState state) =>
+      AdaptiveTextSelectionToolbar.editableText(editableTextState: state);
 
   void _onChanged(String text) {
     if (widget.onChanged != null && widget.changedDelay) {
