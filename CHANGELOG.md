@@ -1,3 +1,13 @@
+## 2.1.9
+
+### Fixes
+
+- `Input` takes a new `controller`, `focusNode` and `maxLines` on rebuild. It used to keep the ones
+  it got in `initState`, so when its parent's children moved (a banner inserted above two fields)
+  the state that came to stand for another field went on showing the old field's text and lines:
+  two fields bound to one controller, mirroring each other. A controller or focus node `Input` made
+  itself (none given) is now disposed when it is replaced or the field goes away.
+
 ## 2.1.7
 
 ### Features

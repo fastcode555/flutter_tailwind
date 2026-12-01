@@ -255,6 +255,10 @@ class _InputState extends State<Input> {
   late TextEditingController _controller;
   late FocusNode _focusNode;
 
+  // Made here because none was given: this state disposes them.
+  bool _ownsController = false;
+  bool _ownsFocusNode = false;
+
   late bool _obscureText;
 
   int? _maxLine;
@@ -391,15 +395,28 @@ class _InputState extends State<Input> {
   void didUpdateWidget(covariant Input oldWidget) {
     super.didUpdateWidget(oldWidget);
     _obscureText = widget.obscureText;
+    // A new controller or focus node takes over: this state may now stand
+    // for another field (its parent's children moved), which must show its
+    // own text, not the one it was first given.
+    if (widget.controller != oldWidget.controller) {
+      _detachController();
+      _attachController();
+      _showClear = _focusNode.hasFocus && _controller.text.isNotEmpty;
+    }
+    if (widget.focusNode != oldWidget.focusNode) {
+      _detachFocusNode();
+      _attachFocusNode();
+    }
+    if (widget.maxLines != oldWidget.maxLines) {
+      _maxLine = _hasObSecureWidget ? 1 : widget.maxLines;
+    }
   }
 
   @override
   void initState() {
     super.initState();
-    _controller = widget.controller ?? TextEditingController();
-    _focusNode = widget.focusNode ?? FocusNode();
-    _controller.addListener(_listenTextChanged);
-    _focusNode.addListener(_focusChanged);
+    _attachController();
+    _attachFocusNode();
     _getTextFieldSize();
 
     _obscureText = widget.obscureText;
@@ -409,6 +426,28 @@ class _InputState extends State<Input> {
       _obscureText = true;
       _maxLine = 1;
     }
+  }
+
+  void _attachController() {
+    _ownsController = widget.controller == null;
+    _controller = widget.controller ?? TextEditingController();
+    _controller.addListener(_listenTextChanged);
+  }
+
+  void _detachController() {
+    _controller.removeListener(_listenTextChanged);
+    if (_ownsController) _controller.dispose();
+  }
+
+  void _attachFocusNode() {
+    _ownsFocusNode = widget.focusNode == null;
+    _focusNode = widget.focusNode ?? FocusNode();
+    _focusNode.addListener(_focusChanged);
+  }
+
+  void _detachFocusNode() {
+    _focusNode.removeListener(_focusChanged);
+    if (_ownsFocusNode) _focusNode.dispose();
   }
 
   void _getTextFieldSize() {
@@ -558,9 +597,9 @@ class _InputState extends State<Input> {
 
   @override
   void dispose() {
+    _detachController();
+    _detachFocusNode();
     super.dispose();
-    _controller.removeListener(_listenTextChanged);
-    _focusNode.removeListener(_focusChanged);
   }
 
   static Widget _systemContextMenu(BuildContext context, EditableTextState state) =>
