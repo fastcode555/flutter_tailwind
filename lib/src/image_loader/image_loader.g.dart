@@ -48,12 +48,15 @@ class _Image extends StatelessWidget {
     return url != null && url!.isNotEmpty && imageFile.existsSync();
   }
 
+  /// Decode size in physical pixels; null when the size is unknown or not finite (e.g. double.infinity).
+  int? _cacheDim(double? size) => size != null && size.isFinite ? (size * _devicePixelRatio!).toInt() : null;
+
   int? _getMemCacheWidth(double? width) {
-    return useSingleCache ? null : (width != null ? (width * _devicePixelRatio!).toInt() : null);
+    return useSingleCache ? null : (_cacheDim(width));
   }
 
   int? _getMemCacheHeight(double? height) {
-    return useSingleCache ? null : (height != null ? (height * _devicePixelRatio!).toInt() : null);
+    return useSingleCache ? null : (_cacheDim(height));
   }
 
   @override
@@ -207,8 +210,8 @@ class _Image extends StatelessWidget {
             child: Image.file(
               File(url!),
               fit: fit,
-              cacheWidth: width != null ? (width * _devicePixelRatio!).toInt() : null,
-              //cacheHeight: height != null ? (height * _devicePixelRatio!).toInt() : null,
+              cacheWidth: _cacheDim(width),
+              //cacheHeight: _cacheDim(height),
               errorBuilder: (BuildContext context, Object error, StackTrace? stackTrace) {
                 return errorBuilder != null
                     ? errorBuilder(context, url ?? '', error)
@@ -238,8 +241,8 @@ class _Image extends StatelessWidget {
           width: width,
           height: height,
           fit: fit,
-          cacheWidth: width != null ? (width * _devicePixelRatio!).toInt() : null,
-          cacheHeight: height != null ? (height * _devicePixelRatio!).toInt() : null,
+          cacheWidth: _cacheDim(width),
+          cacheHeight: _cacheDim(height),
           errorBuilder: (BuildContext context, Object error, StackTrace? stackTrace) {
             return errorHolder != null
                 ? Image.asset(errorHolder ?? '', width: width, height: height, fit: fit)
@@ -279,8 +282,8 @@ class _Image extends StatelessWidget {
                 width: width,
                 height: height,
                 fit: fit,
-                cacheWidth: width != null ? (width * _devicePixelRatio!).toInt() : null,
-                cacheHeight: height != null ? (height * _devicePixelRatio!).toInt() : null,
+                cacheWidth: _cacheDim(width),
+                cacheHeight: _cacheDim(height),
               ),
             ),
             radius: radius,
@@ -319,8 +322,8 @@ class _Image extends StatelessWidget {
             width: width,
             height: height,
             fit: fit,
-            cacheWidth: width != null ? (width * _devicePixelRatio!).toInt() : null,
-            cacheHeight: height != null ? (height * _devicePixelRatio!).toInt() : null,
+            cacheWidth: _cacheDim(width),
+            cacheHeight: _cacheDim(height),
           );
         },
       );
@@ -330,8 +333,8 @@ class _Image extends StatelessWidget {
       width: width,
       height: height,
       fit: fit,
-      cacheWidth: width != null ? (width * _devicePixelRatio!).toInt() : null,
-      cacheHeight: height != null ? (height * _devicePixelRatio!).toInt() : null,
+      cacheWidth: _cacheDim(width),
+      cacheHeight: _cacheDim(height),
     );
   }
 }

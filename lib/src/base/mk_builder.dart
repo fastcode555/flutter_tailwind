@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_tailwind/flutter_tailwind.dart';
-import 'package:flutter_tailwind/src/utils/debouncer.dart';
 
 /// Barry
 /// @date 2024/8/20
@@ -49,9 +48,11 @@ abstract class ItemBuilder {
 }
 
 extension MkBuilderExt<T extends MkBuilder<Widget>> on T {
-  Widget click({GestureTapCallback? onTap, GestureLongPressCallback? onLongPress}) {
+  /// [debounce]: drop taps within 500 ms of the previous one (app-wide). Pass false for
+  /// controls meant to be tapped in quick succession, e.g. toggling many items in a grid.
+  Widget click({GestureTapCallback? onTap, GestureLongPressCallback? onLongPress, bool debounce = true}) {
     return GestureDetector(
-      onTap: () => Debouncer.instance.doubleClickCheck(onTap),
+      onTap: debounce ? () => Debouncer.instance.doubleClickCheck(onTap) : onTap,
       behavior: HitTestBehavior.translucent,
       onLongPress: onLongPress,
       child: mk,
@@ -73,9 +74,11 @@ extension MkBuilderExt<T extends MkBuilder<Widget>> on T {
 }
 
 extension ClickListenerExt on Widget {
-  Widget click({GestureTapCallback? onTap, GestureLongPressCallback? onLongPress}) {
+  /// [debounce]: drop taps within 500 ms of the previous one (app-wide). Pass false for
+  /// controls meant to be tapped in quick succession, e.g. toggling many items in a grid.
+  Widget click({GestureTapCallback? onTap, GestureLongPressCallback? onLongPress, bool debounce = true}) {
     return GestureDetector(
-      onTap: () => Debouncer.instance.doubleClickCheck(onTap),
+      onTap: debounce ? () => Debouncer.instance.doubleClickCheck(onTap) : onTap,
       behavior: HitTestBehavior.translucent,
       onLongPress: onLongPress,
       child: this,

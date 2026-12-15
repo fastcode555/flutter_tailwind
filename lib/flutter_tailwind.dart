@@ -33,6 +33,7 @@ export 'src/image_loader/base_image_factory.dart';
 export 'src/image_loader/image_loader.dart';
 export 'src/image_loader/image_loader_config.dart';
 export 'src/tailwind.dart';
+export 'src/utils/debouncer.dart';
 export 'src/widgets/container/children_container.dart';
 export 'src/widgets/container/container.dart';
 export 'src/widgets/index.dart';
