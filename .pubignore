@@ -1,2 +1,39 @@
-# Internal planning/analysis docs — not for pub.dev consumers
+# NOTE: pub uses .pubignore INSTEAD OF .gitignore in this directory, so everything .gitignore
+# excludes (build output, caches, IDE files) must be repeated here. Without it, local test
+# caches in build/ (~150 MB of .dill files) end up in the published package.
+
+# --- same as .gitignore ---
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+*.iml
+*.ipr
+*.iws
+.idea/
+.fvm/
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+app.*.symbols
+app.*.map.json
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# --- not for pub.dev consumers ---
+# Internal planning/analysis docs
 doc/superpowers/
+# README screenshots are served from GitHub; no need to ship them in the package
+images/
