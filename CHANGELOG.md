@@ -1,3 +1,12 @@
+## 2.2.1
+
+### Docs
+
+- README images use absolute GitHub URLs. 2.2.0 stopped shipping `images/` in the package, and
+  pub.dev drops relative images whose file is not in the package, so the README on pub.dev showed
+  no screenshots.
+- README: install snippet `^2.2.0`, CI badge, and a note on `.click(debounce: false)`.
+
 ## 2.2.0
 
 ### Features

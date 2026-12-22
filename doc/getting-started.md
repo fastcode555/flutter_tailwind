@@ -5,7 +5,7 @@
 ```yaml
 # pubspec.yaml
 dependencies:
-  flutter_tailwind: ^2.1.9
+  flutter_tailwind: ^2.2.0
 ```
 
 ```bash

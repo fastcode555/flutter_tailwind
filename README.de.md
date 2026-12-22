@@ -4,6 +4,7 @@
 
 [![pub package](https://img.shields.io/pub/v/flutter_tailwind.svg)](https://pub.dev/packages/flutter_tailwind)
 [![license](https://img.shields.io/github/license/fastcode555/flutter_tailwind)](LICENSE)
+[![CI](https://github.com/fastcode555/flutter_tailwind/actions/workflows/build.yml/badge.svg)](https://github.com/fastcode555/flutter_tailwind/actions/workflows/build.yml)
 
 **Verkettete Utilities im Stil von Tailwind CSS für Flutter.** Beschreiben Sie den Stil eines Widgets als kurze Kette von Tokens statt mit verschachtelten Konstruktoren:
 
@@ -51,37 +52,37 @@ Diese Bilder sind keine Mock-ups. Sie werden von einem Widget-Test ([`test/readm
 
 Schriftgröße, Schriftstärke, Farbe und Dekoration werden zu Tokens: `.f24.bold.indigo`, `.lineThrough`. Eine `column` nimmt `.spacing8` statt `SizedBox`-Abstandhaltern.
 
-![Textstile: nativ vs flutter_tailwind](images/compare/01_text.png)
+![Textstile: nativ vs flutter_tailwind](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/compare/01_text.png)
 
 ### 2. Karten-Container
 
 Padding, Radius, Rahmen und Schatten in einer Zeile. `shadowMd` ist ein Preset, das Tailwinds `shadow-md` entspricht (zwei übereinanderliegende `BoxShadow`s).
 
-![Karten-Container: nativ vs flutter_tailwind](images/compare/02_card.png)
+![Karten-Container: nativ vs flutter_tailwind](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/compare/02_card.png)
 
 ### 3. Listeneintrag
 
 `row` / `column` akzeptieren Farbe, Padding und Abstände direkt – kein umschließender `Container`, keine `SizedBox` zwischen den Kindern, und `.expanded` ersetzt den `Expanded(child: …)`-Wrapper.
 
-![Listeneintrag: nativ vs flutter_tailwind](images/compare/03_list_tile.png)
+![Listeneintrag: nativ vs flutter_tailwind](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/compare/03_list_tile.png)
 
 ### 4. Tag-Chips
 
 `wrap.spacing8.runSpacing8` plus ein pillenförmiger `container` pro Tag.
 
-![Tag-Chips: nativ vs flutter_tailwind](images/compare/04_tags.png)
+![Tag-Chips: nativ vs flutter_tailwind](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/compare/04_tags.png)
 
 ### 5. Verlaufs-Button
 
 Jedes Widget kann mit `.click(onTap: …)` enden, was es in einen (entprellten) `GestureDetector` einbettet. Alles ohne Preset-Token – etwa ein Farbverlauf – fällt auf eine reguläre Methode zurück: `.gradient(...)`.
 
-![Verlaufs-Button: nativ vs flutter_tailwind](images/compare/05_button.png)
+![Verlaufs-Button: nativ vs flutter_tailwind](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/compare/05_button.png)
 
 ### 6. Praxisbeispiel: Bestellkarte
 
 Eine vollständige Komponente, die alles oben Gezeigte kombiniert. Die Struktur der UI ist auf einen Blick lesbar, weil das Styling sie nicht mehr verdeckt.
 
-![Bestellkarte: nativ vs flutter_tailwind](images/compare/06_order_card.png)
+![Bestellkarte: nativ vs flutter_tailwind](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/compare/06_order_card.png)
 
 ---
 
@@ -89,7 +90,7 @@ Eine vollständige Komponente, die alles oben Gezeigte kombiniert. Die Struktur 
 
 ```yaml
 dependencies:
-  flutter_tailwind: ^2.1.9
+  flutter_tailwind: ^2.2.0
 ```
 
 ```bash
@@ -144,7 +145,7 @@ class HomePage extends StatelessWidget {
 | `listview`, `gridview` | `.builder(count, (ctx, i) => w)` oder `.dataBuilder<T>(list, (ctx, i, item) => w)` |
 | `ts` / `bd` | `.mk` → liefert einen `TextStyle`- / `BoxDecoration`-Wert |
 
-`.mk` steht für **„make“**. Jedes Widget kann zusätzlich mit `.click(onTap:)`, `.inkWellClick(onTap:)` oder `.iconClick(onTap:)` umschlossen werden.
+`.mk` steht für **„make“**. Jedes Widget kann zusätzlich mit `.click(onTap:)`, `.inkWellClick(onTap:)` oder `.iconClick(onTap:)` umschlossen werden. `.click` ignoriert standardmäßig Taps innerhalb von 500 ms nach dem vorherigen (app-weit), um doppelte Aktionen zu verhindern; für Bedienelemente, die schnell hintereinander angetippt werden, `debounce: false` übergeben.
 
 ## Token-Spickzettel
 
@@ -212,7 +213,7 @@ MaterialApp(
 
 ### Text
 
-![Text](images/text_image.png)
+![Text](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/text_image.png)
 
 ```dart
 'Hello world'.text.lightGreen.f30.bold.lineThrough.mk
@@ -221,7 +222,7 @@ MaterialApp(
 
 ### Icon, SVG und Bilder
 
-![Icons und Bilder](images/image_and_icon_image.png)
+![Icons und Bilder](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/image_and_icon_image.png)
 
 ```dart
 Icons.connected_tv_sharp.icon.redAccent.s100.mk
@@ -232,7 +233,7 @@ R.icDefPlaylist.asset.s100.circle.border2.borderLightGreen.mk
 
 ### Netzwerkbild
 
-![Netzwerkbild](images/url_image.png)
+![Netzwerkbild](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/url_image.png)
 
 ```dart
 url.image.s100.mk
@@ -244,7 +245,7 @@ url.image.rounded12.s100.placeBuilder((_, __) => loading).errorBuilder((_, __, _
 
 ### Container
 
-![Container](images/container_image.png)
+![Container](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/container_image.png)
 
 ```dart
 container.s100.circle.orangeAccent.borderBrown.cardShadow.border5.mk
@@ -253,7 +254,7 @@ container.s100.circle.amberAccent.borderBrown.cardShadow.center.border5.child(co
 
 ### Buttons
 
-![Buttons](images/button_image.png)
+![Buttons](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/button_image.png)
 
 ```dart
 'Text Button'.textButton.textWhite.redAccent.borderGreen.click(onTap: () {})
@@ -266,7 +267,7 @@ Icons.ac_unit.icon.redAccent.iconClick(onTap: () {})
 
 ### CheckBox und Radio
 
-![CheckBox](images/check_box_image.png)
+![CheckBox](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/check_box_image.png)
 
 ```dart
 checkBox.blue.borderBlack.shadowMd.material.s50.onChanged(false, onChanged)
@@ -274,7 +275,7 @@ checkBox.circle.orange.icon(Icons.edit).borderBlack.justIcon.onChanged(true, onC
 checkBox.green.borderRed.enableBorder.onChanged(false, onChanged)
 ```
 
-![Radio](images/radio_image.png)
+![Radio](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/radio_image.png)
 
 ```dart
 radio.circle.material.onChanged(0, groupValue, onChanged)
@@ -284,7 +285,7 @@ radio.circle.justIcon.red.icon(Icons.edit).onChanged(2, groupValue, onChanged)
 
 ### ListView
 
-![ListView](images/image_2.png)
+![ListView](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/image_2.png)
 
 ```dart
 listview.neverScroll.shrinkWrap.horizontal.h50.builder(10, itemBuilder)
@@ -301,7 +302,7 @@ listview.neverScroll.shrinkWrap.divider.step3.builder(
 
 ### GridView
 
-![GridView](images/image_5.png)
+![GridView](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/image_5.png)
 
 ```dart
 gridview.neverScroll.crossAxisCount3.spacing8.p8.shrinkWrap.builder(
@@ -316,7 +317,7 @@ Alle Demo-Screens in [`example/`](example/) sind mit flutter_tailwind geschriebe
 
 | Facebook | WeChat | Essenslieferung | Film |
 |---|---|---|---|
-| ![](images/facebook_01.jpg) | ![](images/wechat.jpg) | ![](images/main_food.jpg) | ![](images/main_movie.jpg) |
+| ![](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/facebook_01.jpg) | ![](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/wechat.jpg) | ![](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/main_food.jpg) | ![](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/main_movie.jpg) |
 
 ## Weitere Dokumentation
 

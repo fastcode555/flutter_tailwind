@@ -4,6 +4,7 @@
 
 [![pub package](https://img.shields.io/pub/v/flutter_tailwind.svg)](https://pub.dev/packages/flutter_tailwind)
 [![license](https://img.shields.io/github/license/fastcode555/flutter_tailwind)](LICENSE)
+[![CI](https://github.com/fastcode555/flutter_tailwind/actions/workflows/build.yml/badge.svg)](https://github.com/fastcode555/flutter_tailwind/actions/workflows/build.yml)
 
 **为 Flutter 带来 Tailwind CSS 风格的链式工具类。** 用一串简短的 token 描述 Widget 样式，告别层层嵌套的构造函数：
 
@@ -51,37 +52,37 @@ row.p16.spacing12.children([a, b, c])
 
 字号、字重、颜色、装饰线都变成 token：`.f24.bold.indigo`、`.lineThrough`。`column` 直接用 `.spacing8`，不用再插 `SizedBox` 占位。
 
-![文本样式：原生 vs flutter_tailwind](images/compare/01_text.png)
+![文本样式：原生 vs flutter_tailwind](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/compare/01_text.png)
 
 ### 2. 卡片容器
 
 内边距、圆角、边框、阴影一行搞定。`shadowMd` 是与 Tailwind `shadow-md` 对齐的预设（两层 `BoxShadow`）。
 
-![卡片容器：原生 vs flutter_tailwind](images/compare/02_card.png)
+![卡片容器：原生 vs flutter_tailwind](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/compare/02_card.png)
 
 ### 3. 列表项
 
 `row` / `column` 直接支持颜色、内边距和间距——不用外包 `Container`，子项之间不用插 `SizedBox`，`.expanded` 代替 `Expanded(child: …)` 包裹。
 
-![列表项：原生 vs flutter_tailwind](images/compare/03_list_tile.png)
+![列表项：原生 vs flutter_tailwind](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/compare/03_list_tile.png)
 
 ### 4. 标签
 
 `wrap.spacing8.runSpacing8`，每个标签一个胶囊形 `container`。
 
-![标签：原生 vs flutter_tailwind](images/compare/04_tags.png)
+![标签：原生 vs flutter_tailwind](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/compare/04_tags.png)
 
 ### 5. 渐变按钮
 
 任何 Widget 都可以以 `.click(onTap: …)` 结尾，它会包一层（带防抖的）`GestureDetector`。没有预设 token 的值——比如渐变——退回到普通方法：`.gradient(...)`。
 
-![渐变按钮：原生 vs flutter_tailwind](images/compare/05_button.png)
+![渐变按钮：原生 vs flutter_tailwind](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/compare/05_button.png)
 
 ### 6. 真实场景：订单卡片
 
 一个综合上面所有能力的完整组件。样式不再淹没结构，UI 的层次一眼就能看清。
 
-![订单卡片：原生 vs flutter_tailwind](images/compare/06_order_card.png)
+![订单卡片：原生 vs flutter_tailwind](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/compare/06_order_card.png)
 
 ---
 
@@ -89,7 +90,7 @@ row.p16.spacing12.children([a, b, c])
 
 ```yaml
 dependencies:
-  flutter_tailwind: ^2.1.9
+  flutter_tailwind: ^2.2.0
 ```
 
 ```bash
@@ -144,7 +145,7 @@ class HomePage extends StatelessWidget {
 | `listview`、`gridview` | `.builder(count, (ctx, i) => w)` 或 `.dataBuilder<T>(list, (ctx, i, item) => w)` |
 | `ts` / `bd` | `.mk` → 返回 `TextStyle` / `BoxDecoration` 值 |
 
-`.mk` 即 **"make"**。任何 Widget 还可以再用 `.click(onTap:)`、`.inkWellClick(onTap:)` 或 `.iconClick(onTap:)` 包一层点击。
+`.mk` 即 **"make"**。任何 Widget 还可以再用 `.click(onTap:)`、`.inkWellClick(onTap:)` 或 `.iconClick(onTap:)` 包一层点击。`.click` 默认会忽略距上一次点击 500 ms 以内的点击（全局生效），防止重复提交；需要快速连续点击的控件传 `debounce: false` 即可关闭。
 
 ## Token 速查表
 
@@ -212,7 +213,7 @@ MaterialApp(
 
 ### 文本
 
-![文本](images/text_image.png)
+![文本](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/text_image.png)
 
 ```dart
 'Hello world'.text.lightGreen.f30.bold.lineThrough.mk
@@ -221,7 +222,7 @@ MaterialApp(
 
 ### 图标、SVG 与图片
 
-![图标与图片](images/image_and_icon_image.png)
+![图标与图片](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/image_and_icon_image.png)
 
 ```dart
 Icons.connected_tv_sharp.icon.redAccent.s100.mk
@@ -232,7 +233,7 @@ R.icDefPlaylist.asset.s100.circle.border2.borderLightGreen.mk
 
 ### 网络图片
 
-![网络图片](images/url_image.png)
+![网络图片](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/url_image.png)
 
 ```dart
 url.image.s100.mk
@@ -244,7 +245,7 @@ url.image.rounded12.s100.placeBuilder((_, __) => loading).errorBuilder((_, __, _
 
 ### Container
 
-![Container](images/container_image.png)
+![Container](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/container_image.png)
 
 ```dart
 container.s100.circle.orangeAccent.borderBrown.cardShadow.border5.mk
@@ -253,7 +254,7 @@ container.s100.circle.amberAccent.borderBrown.cardShadow.center.border5.child(co
 
 ### 按钮
 
-![按钮](images/button_image.png)
+![按钮](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/button_image.png)
 
 ```dart
 'Text Button'.textButton.textWhite.redAccent.borderGreen.click(onTap: () {})
@@ -266,7 +267,7 @@ Icons.ac_unit.icon.redAccent.iconClick(onTap: () {})
 
 ### CheckBox 与 Radio
 
-![CheckBox](images/check_box_image.png)
+![CheckBox](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/check_box_image.png)
 
 ```dart
 checkBox.blue.borderBlack.shadowMd.material.s50.onChanged(false, onChanged)
@@ -274,7 +275,7 @@ checkBox.circle.orange.icon(Icons.edit).borderBlack.justIcon.onChanged(true, onC
 checkBox.green.borderRed.enableBorder.onChanged(false, onChanged)
 ```
 
-![Radio](images/radio_image.png)
+![Radio](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/radio_image.png)
 
 ```dart
 radio.circle.material.onChanged(0, groupValue, onChanged)
@@ -284,7 +285,7 @@ radio.circle.justIcon.red.icon(Icons.edit).onChanged(2, groupValue, onChanged)
 
 ### ListView
 
-![ListView](images/image_2.png)
+![ListView](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/image_2.png)
 
 ```dart
 listview.neverScroll.shrinkWrap.horizontal.h50.builder(10, itemBuilder)
@@ -301,7 +302,7 @@ listview.neverScroll.shrinkWrap.divider.step3.builder(
 
 ### GridView
 
-![GridView](images/image_5.png)
+![GridView](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/image_5.png)
 
 ```dart
 gridview.neverScroll.crossAxisCount3.spacing8.p8.shrinkWrap.builder(
@@ -316,7 +317,7 @@ gridview.neverScroll.crossAxisCount3.spacing8.p8.shrinkWrap.builder(
 
 | Facebook | 微信 | 外卖 | 电影 |
 |---|---|---|---|
-| ![](images/facebook_01.jpg) | ![](images/wechat.jpg) | ![](images/main_food.jpg) | ![](images/main_movie.jpg) |
+| ![](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/facebook_01.jpg) | ![](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/wechat.jpg) | ![](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/main_food.jpg) | ![](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/main_movie.jpg) |
 
 ## 更多文档
 

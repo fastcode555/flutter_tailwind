@@ -4,6 +4,7 @@
 
 [![pub package](https://img.shields.io/pub/v/flutter_tailwind.svg)](https://pub.dev/packages/flutter_tailwind)
 [![license](https://img.shields.io/github/license/fastcode555/flutter_tailwind)](LICENSE)
+[![CI](https://github.com/fastcode555/flutter_tailwind/actions/workflows/build.yml/badge.svg)](https://github.com/fastcode555/flutter_tailwind/actions/workflows/build.yml)
 
 **Flutter를 위한 Tailwind CSS 스타일의 체인형 유틸리티입니다.** 중첩된 생성자 대신 짧은 토큰 체인으로 위젯의 스타일을 기술합니다.
 
@@ -51,37 +52,37 @@ row.p16.spacing12.children([a, b, c])
 
 글꼴 크기, 굵기, 색상, 장식이 토큰이 됩니다: `.f24.bold.indigo`, `.lineThrough`. `column`은 `SizedBox` 간격 위젯 대신 `.spacing8`을 사용합니다.
 
-![텍스트 스타일: 네이티브 vs flutter_tailwind](images/compare/01_text.png)
+![텍스트 스타일: 네이티브 vs flutter_tailwind](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/compare/01_text.png)
 
 ### 2. 카드 컨테이너
 
 패딩, 모서리 반경, 테두리, 그림자를 한 줄로 지정합니다. `shadowMd`는 Tailwind의 `shadow-md`(두 겹의 `BoxShadow`)에 대응하는 프리셋입니다.
 
-![카드 컨테이너: 네이티브 vs flutter_tailwind](images/compare/02_card.png)
+![카드 컨테이너: 네이티브 vs flutter_tailwind](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/compare/02_card.png)
 
 ### 3. 리스트 타일
 
 `row` / `column`은 색상, 패딩, 간격을 직접 받습니다. 감싸는 `Container`도, 자식 사이의 `SizedBox`도 필요 없으며, `.expanded`가 `Expanded(child: …)` 래퍼를 대신합니다.
 
-![리스트 타일: 네이티브 vs flutter_tailwind](images/compare/03_list_tile.png)
+![리스트 타일: 네이티브 vs flutter_tailwind](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/compare/03_list_tile.png)
 
 ### 4. 태그 칩
 
 `wrap.spacing8.runSpacing8`에 태그마다 알약 모양의 `container`를 더합니다.
 
-![태그 칩: 네이티브 vs flutter_tailwind](images/compare/04_tags.png)
+![태그 칩: 네이티브 vs flutter_tailwind](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/compare/04_tags.png)
 
 ### 5. 그라디언트 버튼
 
 모든 위젯은 `.click(onTap: …)`으로 끝낼 수 있으며, 이는 위젯을 (디바운스된) `GestureDetector`로 감쌉니다. 그라디언트처럼 프리셋 토큰이 없는 것은 일반 메서드로 대체합니다: `.gradient(...)`.
 
-![그라디언트 버튼: 네이티브 vs flutter_tailwind](images/compare/05_button.png)
+![그라디언트 버튼: 네이티브 vs flutter_tailwind](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/compare/05_button.png)
 
 ### 6. 실전 예제: 주문 카드
 
 위의 모든 요소를 결합한 완전한 컴포넌트입니다. 스타일 코드가 더 이상 구조를 가리지 않으므로 UI의 구조를 한눈에 읽을 수 있습니다.
 
-![주문 카드: 네이티브 vs flutter_tailwind](images/compare/06_order_card.png)
+![주문 카드: 네이티브 vs flutter_tailwind](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/compare/06_order_card.png)
 
 ---
 
@@ -89,7 +90,7 @@ row.p16.spacing12.children([a, b, c])
 
 ```yaml
 dependencies:
-  flutter_tailwind: ^2.1.9
+  flutter_tailwind: ^2.2.0
 ```
 
 ```bash
@@ -144,7 +145,7 @@ class HomePage extends StatelessWidget {
 | `listview`, `gridview` | `.builder(count, (ctx, i) => w)` 또는 `.dataBuilder<T>(list, (ctx, i, item) => w)` |
 | `ts` / `bd` | `.mk` → `TextStyle` / `BoxDecoration` 값을 반환 |
 
-`.mk`는 **"make"** 를 의미합니다. 모든 위젯은 추가로 `.click(onTap:)`, `.inkWellClick(onTap:)` 또는 `.iconClick(onTap:)`으로 감쌀 수 있습니다.
+`.mk`는 **"make"** 를 의미합니다. 모든 위젯은 추가로 `.click(onTap:)`, `.inkWellClick(onTap:)` 또는 `.iconClick(onTap:)`으로 감쌀 수 있습니다. `.click`은 기본적으로 직전 탭으로부터 500 ms 이내의 탭을 무시합니다(앱 전체 공통). 중복 제출을 막기 위한 것으로, 빠르게 연속으로 탭해야 하는 컨트롤에는 `debounce: false`를 전달하세요.
 
 ## 토큰 치트 시트
 
@@ -212,7 +213,7 @@ MaterialApp(
 
 ### 텍스트
 
-![텍스트](images/text_image.png)
+![텍스트](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/text_image.png)
 
 ```dart
 'Hello world'.text.lightGreen.f30.bold.lineThrough.mk
@@ -221,7 +222,7 @@ MaterialApp(
 
 ### 아이콘, SVG 및 이미지
 
-![아이콘과 이미지](images/image_and_icon_image.png)
+![아이콘과 이미지](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/image_and_icon_image.png)
 
 ```dart
 Icons.connected_tv_sharp.icon.redAccent.s100.mk
@@ -232,7 +233,7 @@ R.icDefPlaylist.asset.s100.circle.border2.borderLightGreen.mk
 
 ### 네트워크 이미지
 
-![네트워크 이미지](images/url_image.png)
+![네트워크 이미지](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/url_image.png)
 
 ```dart
 url.image.s100.mk
@@ -244,7 +245,7 @@ url.image.rounded12.s100.placeBuilder((_, __) => loading).errorBuilder((_, __, _
 
 ### 컨테이너
 
-![컨테이너](images/container_image.png)
+![컨테이너](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/container_image.png)
 
 ```dart
 container.s100.circle.orangeAccent.borderBrown.cardShadow.border5.mk
@@ -253,7 +254,7 @@ container.s100.circle.amberAccent.borderBrown.cardShadow.center.border5.child(co
 
 ### 버튼
 
-![버튼](images/button_image.png)
+![버튼](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/button_image.png)
 
 ```dart
 'Text Button'.textButton.textWhite.redAccent.borderGreen.click(onTap: () {})
@@ -266,7 +267,7 @@ Icons.ac_unit.icon.redAccent.iconClick(onTap: () {})
 
 ### CheckBox 및 Radio
 
-![CheckBox](images/check_box_image.png)
+![CheckBox](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/check_box_image.png)
 
 ```dart
 checkBox.blue.borderBlack.shadowMd.material.s50.onChanged(false, onChanged)
@@ -274,7 +275,7 @@ checkBox.circle.orange.icon(Icons.edit).borderBlack.justIcon.onChanged(true, onC
 checkBox.green.borderRed.enableBorder.onChanged(false, onChanged)
 ```
 
-![Radio](images/radio_image.png)
+![Radio](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/radio_image.png)
 
 ```dart
 radio.circle.material.onChanged(0, groupValue, onChanged)
@@ -284,7 +285,7 @@ radio.circle.justIcon.red.icon(Icons.edit).onChanged(2, groupValue, onChanged)
 
 ### ListView
 
-![ListView](images/image_2.png)
+![ListView](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/image_2.png)
 
 ```dart
 listview.neverScroll.shrinkWrap.horizontal.h50.builder(10, itemBuilder)
@@ -301,7 +302,7 @@ listview.neverScroll.shrinkWrap.divider.step3.builder(
 
 ### GridView
 
-![GridView](images/image_5.png)
+![GridView](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/image_5.png)
 
 ```dart
 gridview.neverScroll.crossAxisCount3.spacing8.p8.shrinkWrap.builder(
@@ -316,7 +317,7 @@ gridview.neverScroll.crossAxisCount3.spacing8.p8.shrinkWrap.builder(
 
 | Facebook | WeChat | 음식 배달 | 영화 |
 |---|---|---|---|
-| ![](images/facebook_01.jpg) | ![](images/wechat.jpg) | ![](images/main_food.jpg) | ![](images/main_movie.jpg) |
+| ![](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/facebook_01.jpg) | ![](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/wechat.jpg) | ![](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/main_food.jpg) | ![](https://raw.githubusercontent.com/fastcode555/flutter_tailwind/master/images/main_movie.jpg) |
 
 ## 추가 문서
 
