@@ -126,9 +126,11 @@ void main() {
     });
   });
 
-  group('ShadowBuilder threads through adapter.r', () {
+  // Shadows are deliberately NOT scaled (since 0d4ec28): presets stay pixel-identical to
+  // web Tailwind's box-shadow, whatever SizeAdapter is installed.
+  group('ShadowBuilder ignores the adapter', () {
     setUp(resetAdapter);
-    testWidgets('container.shadow doubles blur/offset under mock', (tester) async {
+    testWidgets('container.shadowSm keeps Tailwind px under a 2x adapter', (tester) async {
       Tailwind.instance.configSizeAdapter(const Mock2xAdapter());
       await tester.pumpWidget(MaterialApp(
         home: container.red.shadowSm.child(const SizedBox()),
@@ -136,7 +138,8 @@ void main() {
       final db = tester.widget<DecoratedBox>(find.byType(DecoratedBox).first);
       final deco = db.decoration as BoxDecoration;
       final shadow = deco.boxShadow!.first;
-      expect(shadow.blurRadius, 4.0); // shadowSm base blurRadius=2.0, doubled=4.0
+      expect(shadow.blurRadius, 2.0); // Tailwind shadow-sm: blur 2px, not doubled
+      expect(shadow.offset, const Offset(0, 1));
     });
   });
 

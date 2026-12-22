@@ -9,7 +9,7 @@ mixin GradientBuilder {
 
 extension GradientBuilderExt<T extends GradientBuilder> on T {
   T gradient(Gradient? gradient) {
-    this.innerGradient = gradient;
+    innerGradient = gradient;
     return this;
   }
 }

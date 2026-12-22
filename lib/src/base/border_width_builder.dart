@@ -135,8 +135,8 @@ extension BorderWidthBuilderExt<T extends BorderWidthBuilder> on T {
   T get borderT => this..innerBorderT = 1;
 
   T borderTop(double width, [Color? color]) {
-    this..innerBorderT = width;
-    this..innerBorderTColor = color;
+    innerBorderT = width;
+    innerBorderTColor = color;
     return this;
   }
 
@@ -267,8 +267,8 @@ extension BorderWidthBuilderExt<T extends BorderWidthBuilder> on T {
   T get borderR => this..innerBorderR = 1;
 
   T borderRight(double width, [Color? color]) {
-    this..innerBorderR = width;
-    this..innerBorderRColor = color;
+    innerBorderR = width;
+    innerBorderRColor = color;
     return this;
   }
 
@@ -396,8 +396,8 @@ extension BorderWidthBuilderExt<T extends BorderWidthBuilder> on T {
   T get borderR40 => this..innerBorderR = 40;
 
   T borderBottom(double width, [Color? color]) {
-    this..innerBorderB = width;
-    this..innerBorderBColor = color;
+    innerBorderB = width;
+    innerBorderBColor = color;
     return this;
   }
 
@@ -528,8 +528,8 @@ extension BorderWidthBuilderExt<T extends BorderWidthBuilder> on T {
   T get borderB40 => this..innerBorderB = 40;
 
   T borderLeft(double width, [Color? color]) {
-    this..innerBorderL = width;
-    this..innerBorderLColor = color;
+    innerBorderL = width;
+    innerBorderLColor = color;
     return this;
   }
 

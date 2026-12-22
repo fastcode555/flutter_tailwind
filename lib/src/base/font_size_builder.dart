@@ -193,5 +193,5 @@ extension FontSizeBuilderExt<T extends FontSizeBuilder> on T {
   T get f95 => this..f(95);
 
   /// set the fontSize is 100.sp
-  T get f100 => this.f(100);
+  T get f100 => f(100);
 }

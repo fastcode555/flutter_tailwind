@@ -243,9 +243,8 @@ class Input extends StatefulWidget {
     this.suffixIconConstraints,
     this.hintStyle,
     this.suffixStyle,
-    final InputBorder? border,
-  })  : border = border,
-        outlined = true;
+    this.border,
+  })  : outlined = true;
 
   @override
   _InputState createState() => _InputState();

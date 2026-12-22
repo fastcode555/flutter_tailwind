@@ -7,6 +7,9 @@
 
 # The following line activates a set of recommended lints for Flutter apps,
 # packages, and plugins designed to encourage good coding practices.
+analyzer:
+  exclude:
+    - build/**
 include: package:flutter_lints/flutter.yaml
 
 linter:
@@ -60,7 +63,7 @@ linter:
     unnecessary_brace_in_string_interps: true
     unnecessary_lambdas: true
     unnecessary_null_checks: true
-    library_private_types_in_public_api: ignore
-    lines_longer_than_80_chars: ignore
-    depend_on_referenced_packages: ignore
+    library_private_types_in_public_api: false
+    lines_longer_than_80_chars: false
+    depend_on_referenced_packages: false
     omit_local_variable_types: true

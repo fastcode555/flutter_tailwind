@@ -59,7 +59,7 @@ void main() {
 
 Same pattern works for `responsive_framework`, `sizer`, or any custom solution — implement the 4 methods to call your scaling library, install via `configSizeAdapter`.
 
-The 4 channels (`w/h/r/sp`) correspond to width / height / responsive (radius / padding / shadow) / font-size. Your adapter decides how each maps to your library's scaling functions.
+The 4 channels (`w/h/r/sp`) correspond to width / height / responsive (radius / padding / margin / position; shadows are never scaled) / font-size. Your adapter decides how each maps to your library's scaling functions.
 
 > **Migrating from v1.x?** The per-call `.adaptW/.adaptH/.adaptR/.adaptSp` getters are gone in v2.0 — they're replaced by this single global config. See `CHANGELOG.md` for the migration steps.
 

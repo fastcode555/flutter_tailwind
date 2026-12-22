@@ -101,6 +101,7 @@ class AnimatedRadio<T> extends StatefulWidget {
     required this.value,
     required this.groupValue,
     required this.onChanged,
+    super.key,
     this.color,
     this.borderColor,
     this.width,

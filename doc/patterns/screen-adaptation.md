@@ -22,7 +22,7 @@ If you don't need responsive sizing, you're done. Stop reading.
 |---|---|---|
 | `w(v)` | Widths | `v.w` |
 | `h(v)` | Heights | `v.h` |
-| `r(v)` | Responsive — radii, padding, margin, position, shadow | `v.r` |
+| `r(v)` | Responsive — radii, padding, margin, position | `v.r` |
 | `sp(v)` | Font sizes | `v.sp` |
 
 Write a class implementing it and inject via `Tailwind.instance.configSizeAdapter(...)`.
@@ -66,7 +66,8 @@ Whatever your scaling story is, you implement those 4 methods however you want.
 
 ## When to use each channel
 
-- `r(v)` is the catch-all "responsive value" channel for things that don't fit cleanly into width or height (radii, paddings, shadows). Most builder values route through here.
+- `r(v)` is the catch-all "responsive value" channel for things that don't fit cleanly into width or height (radii, paddings, margins, positions). Most builder values route through here.
+- Shadows are **not** scaled: the `shadow*` presets keep web Tailwind's exact pixel values on every device.
 - `w(v)` and `h(v)` are direction-specific scaling for Container width/height fields.
 - `sp(v)` handles fonts specifically — kept separate because font scaling often considers system `textScaleFactor`, which geometric scaling does not.
 

@@ -8,7 +8,7 @@ mixin ExpandedBuilder {
 
   Widget createExpanded(Widget child) {
     if (innerFlex != null) {
-      return Expanded(child: child, flex: innerFlex ?? 1);
+      return Expanded(flex: innerFlex ?? 1, child: child);
     }
     return child;
   }

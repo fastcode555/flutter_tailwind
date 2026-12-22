@@ -44,8 +44,8 @@ void main() {
     await pumpBuilder(tester, page(banner: false));
     await pumpBuilder(tester, page(banner: true));
 
-    expect(field(tester, 0).controller, same(name));
-    expect(field(tester, 0).maxLines, isNot(3));
+    expect(field(tester).controller, same(name));
+    expect(field(tester).maxLines, isNot(3));
     expect(field(tester, 1).controller, same(description));
     expect(field(tester, 1).maxLines, 3);
 

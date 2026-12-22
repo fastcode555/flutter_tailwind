@@ -832,9 +832,9 @@ extension TextColorBuilderExt<T extends TextColorBuilder> on T {
 extension ColorBuilderExt<T extends ColorBuilder> on T {
   T color(Color? color) {
     //only use two time, will create a list to collect the color
-    if (this.innerColor != null) {
+    if (innerColor != null) {
       innerColors ??= [];
-      innerColors?.add(this.innerColor!);
+      innerColors?.add(innerColor!);
     }
     if (color != null) {
       innerColors?.add(color);

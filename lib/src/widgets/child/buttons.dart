@@ -16,8 +16,8 @@ class _TextButtonBuilder extends ButtonBuilder {
     if (innerChild != null) {
       child = TextButton(
         onPressed: () => Debouncer.instance.doubleClickCheck(onTap),
-        child: innerChild!,
         style: _buttonStyle,
+        child: innerChild!,
       );
     } else {
       child = TextButton.icon(
@@ -43,8 +43,8 @@ class _OutlinedButtonBuilder extends ButtonBuilder {
     if (innerChild != null) {
       child = OutlinedButton(
         onPressed: () => Debouncer.instance.doubleClickCheck(onTap),
-        child: innerChild,
         style: _buttonStyle,
+        child: innerChild,
       );
     } else {
       child = OutlinedButton.icon(
@@ -68,8 +68,8 @@ class _ElevatedButtonBuilder extends ButtonBuilder {
     if (innerChild != null) {
       child = ElevatedButton(
         onPressed: () => Debouncer.instance.doubleClickCheck(onTap),
-        child: innerChild,
         style: _buttonStyle,
+        child: innerChild,
       );
     } else {
       child = ElevatedButton.icon(

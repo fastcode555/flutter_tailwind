@@ -15,8 +15,8 @@ part 'image_loader.g.dart';
 ///data:image/jpeg;base64,
 ///data:image/png;base64,
 ///data:image/.*?;base64,
-final _base64Header = 'data:image/';
-final _base64 = 'base64,';
+const _base64Header = 'data:image/';
+const _base64 = 'base64,';
 
 extension _StringExt on String? {
   bool get _isBase64 {
@@ -192,7 +192,7 @@ class ImageLoader extends StatelessWidget {
   final List<BoxShadow>? boxShadow;
 
   //普通图片
-  ImageLoader.image(
+  const ImageLoader.image(
     this.url, {
     super.key,
     this.placeBuilder,
@@ -224,7 +224,7 @@ class ImageLoader extends StatelessWidget {
         _borderRadius = null;
 
   //圆形图片
-  ImageLoader.circle(
+  const ImageLoader.circle(
     this.url, {
     super.key,
     this.placeBuilder,
@@ -254,7 +254,7 @@ class ImageLoader extends StatelessWidget {
         _thumbUrl = null;
 
   //圆角图片
-  ImageLoader.round(
+  const ImageLoader.round(
     this.url, {
     super.key,
     this.placeBuilder,
@@ -288,7 +288,7 @@ class ImageLoader extends StatelessWidget {
         _blurColor = null;
 
   //高斯模糊图片
-  ImageLoader.blur(
+  const ImageLoader.blur(
     this.url, {
     super.key,
     this.placeBuilder,

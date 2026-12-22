@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_tailwind/flutter_tailwind.dart';
-import 'package:flutter_tailwind/src/utils/debouncer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../_shared/adapter_helpers.dart';

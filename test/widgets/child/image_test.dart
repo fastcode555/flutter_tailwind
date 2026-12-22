@@ -18,7 +18,7 @@ void main() {
     testWidgets('.image(url) renders without throwing', (tester) async {
       await pumpBuilder(
         tester,
-        ImageLoader.image('https://example.com/x.jpg', width: 100, height: 100),
+        const ImageLoader.image('https://example.com/x.jpg', width: 100, height: 100),
       );
       expect(tester.takeException(), isNull);
     });
@@ -26,7 +26,7 @@ void main() {
     testWidgets('.circle(url, radius:50) renders without throwing', (tester) async {
       await pumpBuilder(
         tester,
-        ImageLoader.circle('https://example.com/x.jpg', radius: 50),
+        const ImageLoader.circle('https://example.com/x.jpg', radius: 50),
       );
       expect(tester.takeException(), isNull);
     });
@@ -47,7 +47,7 @@ void main() {
     testWidgets('.blur(url) renders without throwing', (tester) async {
       await pumpBuilder(
         tester,
-        ImageLoader.blur('https://example.com/x.jpg', width: 100, height: 100),
+        const ImageLoader.blur('https://example.com/x.jpg', width: 100, height: 100),
       );
       expect(tester.takeException(), isNull);
     });
@@ -64,10 +64,10 @@ void main() {
     testWidgets('circle radius=0 wraps in LayoutBuilder (no field mutation)', (tester) async {
       // Verifies the b517865 refactor: LayoutBuilder branch no longer mutates
       // `_width` field. Just check it renders twice in a row without diverging.
-      final widget = ImageLoader.circle('https://example.com/x.jpg');
-      await pumpBuilder(tester, SizedBox(width: 100, height: 100, child: widget));
+      const widget = ImageLoader.circle('https://example.com/x.jpg');
+      await pumpBuilder(tester, const SizedBox(width: 100, height: 100, child: widget));
       expect(tester.takeException(), isNull);
-      await pumpBuilder(tester, SizedBox(width: 200, height: 200, child: widget));
+      await pumpBuilder(tester, const SizedBox(width: 200, height: 200, child: widget));
       expect(tester.takeException(), isNull);
     });
   });
@@ -137,7 +137,7 @@ void main() {
     // (half the size) and along both sides.
     testWidgets('a network circle decodes at its diameter, width only',
         (tester) async {
-      await pumpBuilder(tester, ImageLoader.circle(url, radius: 50));
+      await pumpBuilder(tester, const ImageLoader.circle(url, radius: 50));
       final w = cni(tester);
       expect(w.memCacheWidth, px(tester, 100));
       expect(w.memCacheHeight, isNull);
@@ -147,7 +147,7 @@ void main() {
         (tester) async {
       await pumpBuilder(
         tester,
-        ImageLoader.circle(url, radius: 50, useSingleCache: true),
+        const ImageLoader.circle(url, radius: 50, useSingleCache: true),
       );
       final w = cni(tester);
       expect(w.memCacheWidth, isNull);

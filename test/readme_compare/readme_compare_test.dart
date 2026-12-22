@@ -142,14 +142,14 @@ class _ComparisonCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final panelWidth = (_canvasWidth - _outerPadding * 2 - _panelGap) / 2;
+    const panelWidth = (_canvasWidth - _outerPadding * 2 - _panelGap) / 2;
     // Measure the widest code line at 13px and shrink the font so nothing is clipped.
     const baseFont = 13.0;
     final painter = TextPainter(
       text: TextSpan(text: '$nativeCode\n$tailwindCode', style: const TextStyle(fontFamily: _monoFamily, fontSize: baseFont)),
       textDirection: TextDirection.ltr,
     )..layout();
-    final available = panelWidth - _codePadding * 2 - 4;
+    const available = panelWidth - _codePadding * 2 - 4;
     final codeFont = painter.width <= available ? baseFont : (baseFont * available / painter.width).floorToDouble().clamp(8.0, baseFont);
     painter.dispose();
 

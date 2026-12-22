@@ -95,7 +95,7 @@ abstract class ButtonBuilder extends ClickBuilder<Widget>
   double? innerElevation;
 
   ButtonBuilder child(Widget child) {
-    this.innerChild = child;
+    innerChild = child;
     return this;
   }
 

@@ -94,6 +94,7 @@ class AnimatedCheckBox extends StatefulWidget {
   final double? ratio;
 
   const AnimatedCheckBox({
+    super.key,
     this.color,
     this.borderColor,
     this.width,
