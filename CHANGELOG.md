@@ -1,3 +1,30 @@
+## 2.2.0
+
+### Features
+
+- `click(debounce: false)`: `.click()` drops taps within 500 ms of the previous one (app-wide) by
+  default. Pass `debounce: false` for controls meant to be tapped in quick succession, such as
+  toggling many items in a grid.
+- `Debouncer` is exported, so apps can call `Debouncer.instance.resetForTest()` in widget tests.
+
+### Fixes
+
+- An image sized `.sInfinity` no longer throws on `toInt()`: `cacheWidth` / `cacheHeight` are left
+  null when the size is not finite.
+
+### Dependencies
+
+- `cached_network_image` and `shimmer` allow `4.x`, `flutter_staggered_grid_view` allows `0.8.x`.
+  The 3.x / 0.7.x lower bounds are kept: on Flutter older than 3.44 pub still resolves the
+  versions you have today, so nothing changes unless your SDK supports the new majors.
+
+### Maintenance
+
+- `analysis_options.yaml` turned three lints off with `ignore`, which the analyzer reads as *on*;
+  they now use `false`. The library and tests are clean under `flutter analyze`.
+- Docs: shadows are not scaled by `SizeAdapter` (presets keep web Tailwind's pixel values);
+  `screen-adaptation.md` and `getting-started.md` said otherwise.
+
 ## 2.1.9
 
 ### Fixes
