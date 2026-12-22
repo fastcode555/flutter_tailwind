@@ -10,6 +10,12 @@
 analyzer:
   exclude:
     - build/**
+  errors:
+    # Flutter 3.47 deprecated `package:flutter/material.dart` in favour of the standalone
+    # `material_ui` package, which itself needs Flutter >= 3.47. Moving to it would drop every
+    # user on an older Flutter, so 2.x keeps the SDK import and silences this one diagnostic.
+    # The material_ui migration is planned for 3.0.0; remove this override then.
+    deprecated_member_use: ignore
 include: package:flutter_lints/flutter.yaml
 
 linter:

@@ -22,6 +22,9 @@
 
 - `analysis_options.yaml` turned three lints off with `ignore`, which the analyzer reads as *on*;
   they now use `false`. The library and tests are clean under `flutter analyze`.
+- Flutter 3.47 deprecates `package:flutter/material.dart` for the standalone `material_ui` package,
+  which needs Flutter >= 3.47. 2.x keeps the SDK import so it still works on older Flutter, and
+  `deprecated_member_use` is silenced until the `material_ui` migration in 3.0.0.
 - Docs: shadows are not scaled by `SizeAdapter` (presets keep web Tailwind's pixel values);
   `screen-adaptation.md` and `getting-started.md` said otherwise.
 
