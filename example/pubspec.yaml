@@ -51,7 +51,7 @@ dependencies:
   html: ^0.15.4
   flutter_math_fork: ^0.7.2
   graphview: ^1.2.0
-  flutter_quill: ^10.8.5
+  flutter_quill: ^11.5.0
   docx_template: ^0.4.0
   device_info_plus: ^11.1.1
   package_info_plus: ^8.1.1

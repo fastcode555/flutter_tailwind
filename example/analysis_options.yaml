@@ -12,6 +12,14 @@ analyzer:
   errors:
     library_private_types_in_public_api: ignore
     lines_longer_than_80_chars: ignore
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
 
 linter:
   # The lint rules applied to this project can be customized in the

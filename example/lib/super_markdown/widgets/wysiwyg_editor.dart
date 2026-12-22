@@ -65,7 +65,7 @@ class _WysiwygEditorState extends State<WysiwygEditor> {
             controller: _controller,
             focusNode: _focusNode,
             scrollController: _scrollController,
-            configurations: QuillEditorConfigurations(
+            config: QuillEditorConfig(
               expands: true,
               // 应用主题
               customStyles: DefaultStyles(
