@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 When you need to *write* `flutter_tailwind` UI code (chained API: `'x'.text.red.f16.mk`, `container…child(…)`, `row…children([…])`), the **single authoritative API cheat-sheet is [`doc/AI_REFERENCE.md`](doc/AI_REFERENCE.md)**. It has the exact token vocabulary (with numeric rules so you don't invent non-existent tokens like `.w73`), the entry-point → terminator map, and the builder → supported-axis matrix.
 
-`README.md`, `guide.md`, and `.cursor/rules/flutter_tailwind.mdc` are **human-oriented and may be stale** (`guide.md` is mid-migration; the cursor rules contain a stale `build_runner` instruction). When any of them conflicts with `doc/AI_REFERENCE.md` or the code, **the code wins, then `doc/AI_REFERENCE.md`** — do not trust the others for exact token names.
+`README.md` (+ translations `README.{zh-CN,ja,ko,de,fr}.md` — keep them in sync when the English README changes), `guide.md`, and `.cursor/rules/flutter_tailwind.mdc` are **human-oriented and may be stale** (`guide.md` is mid-migration; the cursor rules contain a stale `build_runner` instruction). When any of them conflicts with `doc/AI_REFERENCE.md` or the code, **the code wins, then `doc/AI_REFERENCE.md`** — do not trust the others for exact token names.
 
 `doc/AI_REFERENCE.md` is kept honest by **`tool/verify_ai_reference.sh`** — it analyzes doc-coverage fixtures (`example/lib/ai_reference_smoke_test.dart`, `ai_blind_test.dart`) that use only documented tokens. Run it after changing presets in `lib/` or editing the reference; if a documented token was renamed/removed, it fails.
 
@@ -27,6 +27,10 @@ flutter test                       # runs files in test/ — see note below
 
 # Run the demo app
 cd example && flutter pub get && flutter run
+
+# Regenerate the README "native vs flutter_tailwind" images (images/compare/*.png).
+# Scenarios live in test/readme_compare/scenarios.dart; each pair must render pixel-identical.
+tool/gen_readme_compare.sh
 
 # Publish flow (see PAY_ATTENTION.md)
 flutter pub publish --dry-run

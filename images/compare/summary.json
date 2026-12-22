@@ -1,0 +1,56 @@
+[
+  {
+    "id": "01_text",
+    "title": "Text styles",
+    "nativeLines": 30,
+    "nativeChars": 407,
+    "tailwindLines": 5,
+    "tailwindChars": 180,
+    "charsSaved": "56%"
+  },
+  {
+    "id": "02_card",
+    "title": "Card container",
+    "nativeLines": 27,
+    "nativeChars": 426,
+    "tailwindLines": 3,
+    "tailwindChars": 111,
+    "charsSaved": "74%"
+  },
+  {
+    "id": "03_list_tile",
+    "title": "List tile",
+    "nativeLines": 43,
+    "nativeChars": 643,
+    "tailwindLines": 9,
+    "tailwindChars": 277,
+    "charsSaved": "57%"
+  },
+  {
+    "id": "04_tags",
+    "title": "Tag chips",
+    "nativeLines": 18,
+    "nativeChars": 283,
+    "tailwindLines": 5,
+    "tailwindChars": 125,
+    "charsSaved": "56%"
+  },
+  {
+    "id": "05_button",
+    "title": "Gradient button",
+    "nativeLines": 43,
+    "nativeChars": 661,
+    "tailwindLines": 7,
+    "tailwindChars": 237,
+    "charsSaved": "64%"
+  },
+  {
+    "id": "06_order_card",
+    "title": "Real-world: order card",
+    "nativeLines": 118,
+    "nativeChars": 1775,
+    "tailwindLines": 23,
+    "tailwindChars": 651,
+    "charsSaved": "63%"
+  }
+]

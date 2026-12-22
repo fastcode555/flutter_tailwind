@@ -1,269 +1,333 @@
 # flutter_tailwind
 
-I hope to make something like tailwind that can simplify the description of style and improve efficiency.
+**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Deutsch](README.de.md) | [Français](README.fr.md)
 
-## Documentation
+[![pub package](https://img.shields.io/pub/v/flutter_tailwind.svg)](https://pub.dev/packages/flutter_tailwind)
+[![license](https://img.shields.io/github/license/fastcode555/flutter_tailwind)](LICENSE)
 
-- **[AI / API Reference `doc/AI_REFERENCE.md`](doc/AI_REFERENCE.md)** ⭐ — the authoritative API cheat-sheet: exact token vocabulary (with numeric rules), entry→terminator map, builder→axis matrix, anti-patterns. **Writing code (human or AI)? Start here.** It's the source of truth when other docs disagree.
-- **[Getting Started](doc/getting-started.md)** — install, bare-minimum usage, screen-adaptation setup, theme primary color
-- **[Patterns › Screen Adaptation](doc/patterns/screen-adaptation.md)** — SizeAdapter opt-in configuration for screen scaling
-- **[Patterns › Spacing](doc/patterns/spacing.md)** — `spacing*` shortcuts vs manual spacers
-- The rest of this README is a visual feature gallery — scroll for examples
+**Tailwind CSS–style chained utilities for Flutter.** Describe a widget's style as a short chain of tokens instead of nested constructors:
 
-> **Screen scaling is opt-in via `SizeAdapter`.** No scaling by default. See `doc/patterns/screen-adaptation.md` for the setup template.
-
-> **Note:** This library does **not** use `build_runner`. The `.g.dart` files in `lib/src/` are hand-written `part` files containing chained-API mixins. Any older docs (including older `.cursor/rules`) saying to run `build_runner build` are stale — ignore them.
-
-## ScreenShot
-![Alt](images/check_box_image.png)
-
-### CheckBox
-```
-checkBox.blue.borderBlack.shadowMd.material.s50.onChanged(false, _onChanged),
-checkBox.blue.borderBlack.material.onChanged(false, _onChanged),
-checkBox.blue.circle.borderBlack.material.onChanged(false, _onChanged),
-checkBox.blue.borderBlack.shadowMd.s50.onChanged(false, _onChanged),
-checkBox.blue.borderBlack.shadowMd.onChanged(false, _onChanged),
-checkBox.blue.borderBlack.justIcon.shadowMd.onChanged(false, _onChanged),
-checkBox.blue.icAirPlay.s50.shadowMd.borderBlack.onChanged(true, _onChanged),
-checkBox.blue.icAirPlay.s50.rounded16.shadowMd.borderBlack.onChanged(true, _onChanged),
-checkBox.blue.icAirPlay.borderBlack.onChanged(true, _onChanged),
-checkBox.blue.icAirPlay.borderBlack.justIcon.onChanged(true, _onChanged),
-checkBox.blue.icAirPlay.s50.borderBlack.justIcon.onChanged(true, _onChanged),
-checkBox.blue.icShareHome.ratio50.borderBlack.onChanged(true, _onChanged),
-checkBox.blue.icShareHome.ratio50.borderBlack.justIcon.onChanged(true, _onChanged),
-checkBox.orange.icAwesomePen.borderBlack.onChanged(true, _onChanged),
-checkBox.orange.icAwesomePen.borderBlack.justIcon.onChanged(true, _onChanged),
-checkBox.orange.acUnit.borderBlack.onChanged(true, _onChanged),
-checkBox.orange.acUnit.borderBlack.justIcon.onChanged(true, _onChanged),
-checkBox.orange.acUnit.borderBlack.s50.justIcon.onChanged(true, _onChanged),
-checkBox.orange.icon(Icons.close).s50.borderBlack.onChanged(true, _onChanged),
-checkBox.orange.icon(Icons.close).borderBlack.onChanged(true, _onChanged),
-checkBox.orange.icon(Icons.close).borderBlack.justIcon.onChanged(true, _onChanged),
-checkBox.blue.borderBlack.onChanged(true, _onChanged),
-checkBox.red.onChanged(false, _onChanged),
-checkBox.red.borderOrange.onChanged(false, _onChanged),
-checkBox.red.borderOrange.onChanged(true, _onChanged),
-checkBox.red.borderOrange.justIcon.onChanged(true, _onChanged),
-checkBox.onChanged(false, _onChanged),
-checkBox.onChanged(true, _onChanged),
-checkBox.green.borderRed.enableBorder.onChanged(false, _onChanged),
-checkBox.green.borderRed.enableBorder.onChanged(true, _onChanged),
-checkBox.green.borderRed.enableBorder.justIcon.onChanged(true, _onChanged),
-checkBox.enableBorder.onChanged(false, _onChanged),
-checkBox.enableBorder.onChanged(true, _onChanged),
-
-checkBox.circle.blue.borderBlack.onChanged(false, _onChanged),
-checkBox.circle.blue.borderBlack.justIcon.onChanged(false, _onChanged),
-checkBox.circle.blue.icAirPlay.borderBlack.onChanged(true, _onChanged),
-checkBox.circle.blue.icAirPlay.borderBlack.justIcon.onChanged(true, _onChanged),
-checkBox.circle.blue.icShareHome.ratio50.borderBlack.onChanged(true, _onChanged),
-checkBox.circle.blue.icShareHome.ratio50.borderBlack.justIcon.onChanged(true, _onChanged),
-checkBox.circle.orange.icAwesomePen.borderBlack.onChanged(true, _onChanged),
-checkBox.circle.orange.icAwesomePen.borderBlack.justIcon.onChanged(true, _onChanged),
-checkBox.circle.orange.acUnit.borderBlack.onChanged(true, _onChanged),
-checkBox.circle.orange.acUnit.borderBlack.justIcon.onChanged(true, _onChanged),
-checkBox.circle.orange.icon(Icons.close).borderBlack.onChanged(true, _onChanged),
-checkBox.circle.orange.icon(Icons.close).borderBlack.justIcon.onChanged(true, _onChanged),
-checkBox.circle.blue.borderBlack.onChanged(true, _onChanged),
-checkBox.circle.red.onChanged(false, _onChanged),
-checkBox.circle.red.borderOrange.onChanged(false, _onChanged),
-checkBox.circle.red.borderOrange.onChanged(true, _onChanged),
-checkBox.circle.red.borderOrange.justIcon.onChanged(true, _onChanged),
-checkBox.circle.onChanged(false, _onChanged),
-checkBox.circle.onChanged(true, _onChanged),
-checkBox.circle.green.borderRed.enableBorder.onChanged(false, _onChanged),
-checkBox.circle.green.borderRed.enableBorder.onChanged(true, _onChanged),
-checkBox.circle.green.borderRed.enableBorder.justIcon.onChanged(true, _onChanged),
-checkBox.circle.enableBorder.onChanged(false, _onChanged),
-checkBox.circle.enableBorder.onChanged(true, _onChanged),
-```
-
-![Alt](images/radio_image.png)
-
-### Radio
 ```dart
-radio.onChanged(0, groupValue, _OnRadioChanged),
-radio.onChanged(1, groupValue, _OnRadioChanged),
-radio.onChanged(2, groupValue, _OnRadioChanged),
-radio.circle.material.onChanged(0, groupValue, _OnRadioChanged),
-radio.circle.material.onChanged(1, groupValue, _OnRadioChanged),
-radio.circle.material.onChanged(2, groupValue, _OnRadioChanged),
-radio.material.amberAccent.onChanged(0, groupValue, _OnRadioChanged),
-radio.material.amberAccent.onChanged(1, groupValue, _OnRadioChanged),
-radio.material.amberAccent.onChanged(2, groupValue, _OnRadioChanged),
-radio.circle.green.material.onChanged(0, groupValue, _OnRadioChanged),
-radio.circle.green.material.onChanged(1, groupValue, _OnRadioChanged),
-radio.circle.green.material.onChanged(2, groupValue, _OnRadioChanged),
-radio.enableBorder.orange.borderBlack.onChanged(0, groupValue, _OnRadioChanged),
-radio.enableBorder.orange.borderBlack.onChanged(1, groupValue, _OnRadioChanged),
-radio.enableBorder.orange.borderBlack.onChanged(2, groupValue, _OnRadioChanged),
-radio.circle.onChanged(0, groupValue, _OnRadioChanged),
-radio.circle.onChanged(1, groupValue, _OnRadioChanged),
-radio.circle.onChanged(2, groupValue, _OnRadioChanged),
-radio.circle.enableBorder.orange.borderBlack.onChanged(0, groupValue, _OnRadioChanged),
-radio.circle.enableBorder.orange.borderBlack.onChanged(1, groupValue, _OnRadioChanged),
-radio.circle.enableBorder.orange.borderBlack.onChanged(2, groupValue, _OnRadioChanged),
-radio.circle.justIcon.onChanged(0, groupValue, _OnRadioChanged),
-radio.circle.justIcon.onChanged(1, groupValue, _OnRadioChanged),
-radio.circle.justIcon.onChanged(2, groupValue, _OnRadioChanged),
-radio.circle.justIcon.red.icAwesomePen.onChanged(0, groupValue, _OnRadioChanged),
-radio.circle.justIcon.red.icAwesomePen.onChanged(1, groupValue, _OnRadioChanged),
-radio.circle.justIcon.red.icAwesomePen.onChanged(2, groupValue, _OnRadioChanged)
+'Hello'.text.f16.bold.red.mk
+container.s100.white.rounded12.shadowMd.child(child)
+row.p16.spacing12.children([a, b, c])
 ```
 
-![Alt](images/text_image.png)
+Every chain compiles down to the ordinary Flutter widgets you would have written by hand (`Container`, `Text`, `Row`, `DecoratedBox`…). No code generation, no runtime magic, no new widget tree to learn.
+
+---
+
+## Contents
+
+- [Native vs flutter_tailwind](#native-vs-flutter_tailwind)
+- [Installation](#installation)
+- [Quick start](#quick-start)
+- [How a chain works](#how-a-chain-works)
+- [Token cheat sheet](#token-cheat-sheet)
+- [Screen adaptation (optional)](#screen-adaptation-optional)
+- [Theme primary color (optional)](#theme-primary-color-optional)
+- [Widget gallery](#widget-gallery)
+- [Demo apps](#demo-apps)
+- [More documentation](#more-documentation)
+
+---
+
+## Native vs flutter_tailwind
+
+Each image below shows the same UI written two ways — plain Flutter on the left, `flutter_tailwind` on the right — and the **actual rendered output** of each.
+
+These images are not mock-ups. They are generated by a widget test ([`test/readme_compare/`](test/readme_compare/)) that renders both versions, **checks that they are pixel-identical**, and prints the exact code that was run into the picture. Regenerate them with `tool/gen_readme_compare.sh`.
+
+| # | Scenario | Native (lines / chars) | flutter_tailwind (lines / chars) | Characters saved |
+|---|---|---|---|---|
+| 1 | Text styles | 30 / 407 | 5 / 180 | **56%** |
+| 2 | Card container | 27 / 426 | 3 / 111 | **74%** |
+| 3 | List tile | 43 / 643 | 9 / 277 | **57%** |
+| 4 | Tag chips | 18 / 283 | 5 / 125 | **56%** |
+| 5 | Gradient button | 43 / 661 | 7 / 237 | **64%** |
+| 6 | Real-world order card | 118 / 1775 | 23 / 651 | **63%** |
+
+### 1. Text styles
+
+Font size, weight, color and decoration become tokens: `.f24.bold.indigo`, `.lineThrough`. A `column` takes `.spacing8` instead of `SizedBox` spacers.
+
+![Text styles: native vs flutter_tailwind](images/compare/01_text.png)
+
+### 2. Card container
+
+Padding, radius, border and shadow in one line. `shadowMd` is a preset that matches Tailwind's `shadow-md` (two layered `BoxShadow`s).
+
+![Card container: native vs flutter_tailwind](images/compare/02_card.png)
+
+### 3. List tile
+
+`row` / `column` accept color, padding and spacing directly — no wrapping `Container`, no `SizedBox` between children, and `.expanded` replaces the `Expanded(child: …)` wrapper.
+
+![List tile: native vs flutter_tailwind](images/compare/03_list_tile.png)
+
+### 4. Tag chips
+
+`wrap.spacing8.runSpacing8` plus a pill-shaped `container` per tag.
+
+![Tag chips: native vs flutter_tailwind](images/compare/04_tags.png)
+
+### 5. Gradient button
+
+Any widget can end with `.click(onTap: …)`, which wraps it in a (debounced) `GestureDetector`. Anything without a preset token — like a gradient — falls back to a regular method: `.gradient(...)`.
+
+![Gradient button: native vs flutter_tailwind](images/compare/05_button.png)
+
+### 6. Real-world: order card
+
+A complete component that combines everything above. The structure of the UI is readable at a glance because the styling no longer hides it.
+
+![Order card: native vs flutter_tailwind](images/compare/06_order_card.png)
+
+---
+
+## Installation
+
+```yaml
+dependencies:
+  flutter_tailwind: ^2.1.9
+```
+
+```bash
+flutter pub get
+```
+
+```dart
+import 'package:flutter_tailwind/flutter_tailwind.dart';
+```
+
+The package re-exports `cached_network_image` and `flutter_staggered_grid_view`, so you don't need to depend on them separately.
+
+## Quick start
+
+No initialization is needed — import and use:
+
+```dart
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: column.center.spacing16.children([
+        'Hello, flutter_tailwind'.text.f24.bold.indigo.mk,
+        container.s100.rounded16.amber.shadowLg.mk,
+        'Tap me'.elevatedButton.blue.textWhite.click(onTap: () {}),
+      ]),
+    );
+  }
+}
+```
+
+## How a chain works
+
+```
+<entry> . <style tokens…> . <terminator>
+```
+
+- **Entry** starts the chain: a top-level getter (`container`, `row`, `column`, `stack`, `wrap`, `listview`, `gridview`…) or an extension (`'text'.text`, `'url'.image`, `'path'.asset`, `Icons.add.icon`, `'Label'.elevatedButton`…).
+- **Style tokens** are predefined getters such as `.red`, `.f16`, `.p16`, `.rounded8`. Order doesn't matter.
+- **Terminator** builds the widget. Pick it by entry:
+
+| Entry | Terminator |
+|---|---|
+| `container`, `sizedBox` | `.mk` (no child) or `.child(widget)` |
+| `'s'.text`, `'url'.image`, `.asset`, `.icon`, `.svg` | `.mk` |
+| `row`, `column`, `stack`, `wrap` | `.children([...])` — never `.mk` |
+| `'s'.elevatedButton` / `textButton` / `outlinedButton` | `.click(onTap: ...)` |
+| `checkBox` | `.onChanged(value, (v) {})` |
+| `radio` | `.onChanged(value, groupValue, (v) {})` |
+| `listview`, `gridview` | `.builder(count, (ctx, i) => w)` or `.dataBuilder<T>(list, (ctx, i, item) => w)` |
+| `ts` / `bd` | `.mk` → returns a `TextStyle` / `BoxDecoration` value |
+
+`.mk` means **"make"**. Any widget can additionally be wrapped with `.click(onTap:)`, `.inkWellClick(onTap:)` or `.iconClick(onTap:)`.
+
+## Token cheat sheet
+
+When a value has no preset, use the method form: `.w(123)`, `.p(13)`, `.rounded(5)`, `.f(17.5)`, `.color(myColor)`.
+
+| Axis | Tokens | Preset values |
+|---|---|---|
+| Size | `wN` `hN` `sN` (square) | 1–20, even 22–98, 55/65/75/85/95, 100–400 step 5 |
+| Screen size | `wFull` `hFull` `wFull50` … | percentages step 5 (needs `Tailwind.instance.init`) |
+| Padding | `p` `pl` `pr` `pt` `pb` `ph` `pv` + N | 0–100, even |
+| Margin | `m` `ml` `mr` `mt` `mb` `mh` `mv` + N | 2–100, even |
+| Radius | `roundedN`, `roundedTl/Tr/Bl/Br/T/B/L/R` + N, `circle` | 1–10, even 12–50 |
+| Border width | `borderN`, `borderT/R/B/L` + N, `borderDashed` | 0–10, even 12–50 |
+| Font size | `fN` | 5–40, even 42–60, 65–100 step 5 |
+| Font weight | `thin` `light` `normal` `medium` `semibold` `bold` `extrabold` · `w100`…`w900` | |
+| Text | `italic` `underline` `lineThrough` `maxLine1`…`maxLine9` `center` `left` `right` | |
+| Spacing | `spacingN` `runSpacingN` | 2–32, even |
+| Color (fill) | `red` `blue100` `grey600` `redAccent` `black54` `white70` … | all Material colors & shades |
+| Text color | `textRed` `textWhite` … | |
+| Border color | `borderRed` `borderGrey200` … | |
+| Shadow | `cardShadow` `shadowSm` `shadowMd` `shadowLg` `shadowXl` | Tailwind shadow scale |
+| Opacity | `opacity5` … `opacity95` | step 5 |
+| Layout | `expanded` `center` `spaceBetween` `spaceEvenly` `crossStart` `crossEnd` `min` | |
+| Image fit | `cover` `contain` `fill` `fitWidth` `fitHeight` | |
+
+The complete, verified vocabulary lives in [`doc/AI_REFERENCE.md`](doc/AI_REFERENCE.md).
+
+## Screen adaptation (optional)
+
+No scaling happens by default — `container.w200.mk` is 200 logical pixels everywhere. To scale, implement the 4-method `SizeAdapter` with any library you like and install it once:
+
+```dart
+class ScreenUtilSizeAdapter implements SizeAdapter {
+  const ScreenUtilSizeAdapter();
+  @override double w(double v) => v.w;   // width
+  @override double h(double v) => v.h;   // height
+  @override double r(double v) => v.r;   // radius / padding / shadow
+  @override double sp(double v) => v.sp; // font size
+}
+
+void main() {
+  Tailwind.instance.configSizeAdapter(const ScreenUtilSizeAdapter());
+  runApp(const MyApp());
+}
+```
+
+See [`doc/patterns/screen-adaptation.md`](doc/patterns/screen-adaptation.md).
+
+## Theme primary color (optional)
+
+To bind `.primary` / `.textPrimary` / `.borderPrimary` to your theme and enable the `wFull` / `hFull` family, call `init` from inside `MaterialApp`:
+
+```dart
+MaterialApp(
+  theme: ThemeData(primaryColor: Colors.blue),
+  builder: (context, child) {
+    Tailwind.instance.init(context);
+    return child!;
+  },
+  home: const HomePage(),
+);
+```
+
+## Widget gallery
 
 ### Text
-> create a text like below
+
+![Text](images/text_image.png)
+
 ```dart
-"Hello world".text.dashed.lightGreen.f30.bold.lineThrough.mk
-"Hello world".text.styleMain.mk
-"Hello world".text.styleTest.mk
-"Hello world".text.styleAccent.mk
+'Hello world'.text.lightGreen.f30.bold.lineThrough.mk
+'Price'.text.f14.grey600.maxLine1.mk
 ```
 
-![Alt](images/image_and_icon_image.png)
+### Icon, SVG and images
 
-### IconDatas
+![Icons and images](images/image_and_icon_image.png)
+
 ```dart
 Icons.connected_tv_sharp.icon.redAccent.s100.mk
-```
-### Svg
-```dart
- R.icAirPlay.svg.black.s100.mk
-```
-### Image
-> create image,asset image use flutter native widget like Image.asset,and file use Image.file,and network image use CacheNetworkImage
-```dart 
-R.icDefPlaylist.asset.s100.mk
-R.icDefPlaylist.asset.border2.borderLightGreen.s100.mk
+R.icAirPlay.svg.black.s100.mk
 R.icDefPlaylist.asset.border2.borderLightGreen.rounded16.s100.mk
-R.icDefPlaylist.asset.border5.borderLightGreen.rounded16.s100.mk
-R.icDefPlaylist.asset.s100.circle.mk
 R.icDefPlaylist.asset.s100.circle.border2.borderLightGreen.mk
 ```
-![Alt](images/url_image.png)
 
-### Image from URL
+### Network image
+
+![Network image](images/url_image.png)
+
 ```dart
-_link.image.s100.mk
-_link.image.borderPink.border5.s100.mk
-_link.image.rounded12.s100.mk
-_link.image.borderLightGreen.border5.s100.mk
-_link.image.borderLightGreen.border5.rounded12.s100.mk
-_link.image.borderLightGreen.border5.rounded22.s100.mk
-_link.image.circle.s100.mk
-_link.image.border5.borderBrown.circle.s100.mk
-_link.image.border2.borderBrown.circle.s100.mk
-"https://gd-hbimg.huaban.com/".image.border5.borderBrown.s100.mk
-"https://gd-hbimg.huaban.com/".image.border5.borderBrown.circle.s100.mk
-"werwe".image.border5.borderBrown.circle.s100.mk
-// Your own loading and failed states, in place of the default shimmer
-_link.image.rounded12.s100.placeBuilder((_, __) => loadingBox).errorBuilder((_, __, ___) => brokenIcon).mk
+url.image.s100.mk
+url.image.rounded12.s100.mk
+url.image.border5.borderBrown.circle.s100.mk
+// custom loading / error widgets instead of the default shimmer
+url.image.rounded12.s100.placeBuilder((_, __) => loading).errorBuilder((_, __, ___) => broken).mk
 ```
-![Alt](images/container_image.png)
 
 ### Container
-```dart 
-container.s100.circle.orangeAccent.borderBrown.cardShadow.border5.mk
-container.s100.circle.amberAccent.borderBrown.cardShadow.center.border5.child(const Text("I'm hero")) 
-```
 
-![Alt](images/button_image.png)
+![Container](images/container_image.png)
 
-### Button
 ```dart
-"Text Button".textButton.textWhite.redAccent.borderGreen.click()
-"Text Button".textButton.yellow.rounded8.borderGreen.click()
-"Text Button".textButton.yellow.icon(Icons.ac_unit).rounded8.borderGreen.click(onTap: () {})
-"Text Button".textButton.yellow.icon(Icons.ac_unit).end.rounded8.borderGreen.click(onTap: () {})
-"Text Button".textButton.textColor(Colours.redAccent).rounded8.borderGreen.click(onTap: () {})
-'Elevated Button'.elevatedButton.blue.textWhite.click()
-'Elevated Button'.elevatedButton.icon(Icons.ac_unit).blue.borderRedColor.textWhite.click()
-'Elevated Button'.elevatedButton.icon(Icons.ac_unit).end.blue.borderRedColor.textWhite.click()
-"Outline Button".outlinedButton.borderRedColor.textWhite.blue.border2.click(onTap: () {})
-"Outline Button".outlinedButton.borderRedColor.border2.click(onTap: () {})
-"Outline Button".outlinedButton.icon(Icons.ac_unit).borderRedColor.border2.click(onTap: () {})
-"Outline Button".outlinedButton.icon(Icons.ac_unit).end.borderRedColor.border2.click(onTap: () {})
-Icons.ac_unit.iconButton.green.click(onTap: () {})
-Icons.ac_unit.iconButton.red.click(onTap: () {})
-Icons.ac_unit.iconButton.borderRed.click(onTap: () {})
-Icons.ac_unit.iconButton.borderRed.black12.click(onTap: () {})
-Icons.ac_unit.icon.redAccent.iconClick(onTap: () {})
-R.icAirPlay.svg.black.s24.iconClick(onTap: () {})
+container.s100.circle.orangeAccent.borderBrown.cardShadow.border5.mk
+container.s100.circle.amberAccent.borderBrown.cardShadow.center.border5.child(const Text("I'm hero"))
 ```
 
-![Alt](images/image_2.png)
-![Alt](images/image_3.png)
-![Alt](images/image_4.png)
+### Buttons
+
+![Buttons](images/button_image.png)
+
+```dart
+'Text Button'.textButton.textWhite.redAccent.borderGreen.click(onTap: () {})
+'Text Button'.textButton.yellow.icon(Icons.ac_unit).rounded8.borderGreen.click(onTap: () {})
+'Elevated Button'.elevatedButton.blue.textWhite.click(onTap: () {})
+'Outline Button'.outlinedButton.icon(Icons.ac_unit).borderRed.border2.click(onTap: () {})
+iconButton.icon(Icons.ac_unit).green.click(onTap: () {})
+Icons.ac_unit.icon.redAccent.iconClick(onTap: () {})
+```
+
+### CheckBox and Radio
+
+![CheckBox](images/check_box_image.png)
+
+```dart
+checkBox.blue.borderBlack.shadowMd.material.s50.onChanged(false, onChanged)
+checkBox.circle.orange.icon(Icons.edit).borderBlack.justIcon.onChanged(true, onChanged)
+checkBox.green.borderRed.enableBorder.onChanged(false, onChanged)
+```
+
+![Radio](images/radio_image.png)
+
+```dart
+radio.circle.material.onChanged(0, groupValue, onChanged)
+radio.enableBorder.orange.borderBlack.onChanged(1, groupValue, onChanged)
+radio.circle.justIcon.red.icon(Icons.edit).onChanged(2, groupValue, onChanged)
+```
 
 ### ListView
-```dart 
-listview.neverScroll.shrinkWrap.horizontal.h50.builder(10, _itemBuilder)
-listview.neverScroll.shrinkWrap.horizontal.h50.reverse.builder(10, _itemBuilder)
-listview.neverScroll.shrinkWrap.horizontal.divider.h50.builder(10, _itemBuilder)
-listview.neverScroll.shrinkWrap.horizontal.divider.h50.reverse.builder(10, _itemBuilder)
-listview.neverScroll.shrinkWrap.reverse.builder(3, _itemBuilder)
-listview.neverScroll.shrinkWrap.divider.builder(3, _itemBuilder)
-listview.neverScroll.shrinkWrap.separated(const Divider(color: Colors.red)).builder(3, _itemBuilder)
 
-///set the step widget,every 3 step ,will show a text
+![ListView](images/image_2.png)
+
+```dart
+listview.neverScroll.shrinkWrap.horizontal.h50.builder(10, itemBuilder)
+listview.divider.pl16.pr16.neverScroll.shrinkWrap.builder(3, itemBuilder)
+listview.separated16.p16.dataBuilder<Post>(posts, (_, index, post) => PostItem(post))
+
+// insert a banner every 3 items
 listview.neverScroll.shrinkWrap.divider.step3.builder(
   10,
-  (_, index) => Text("child: $index", style: ts.f30.bold.redAccent.mk)
-  stepBuilder: (_, index) => container.red.centerLeft.p8.pl16.child("banner:$index".text.bold.f20.white.mk)
-)
-
-listview.separated16.pl16.pr16.horizontal.h365.builder(
-  10,
-  (_, __) => const SizedBox(width: 250, child: PostItem())
-)
-listview.separated(h16).p16.neverScroll.shrinkWrap.builder(2, (_, __) => const PostItem())
-listview.separated16.pl16.pr16.neverScroll.shrinkWrap.builder(2, (_, __) => const PostItem())
-listview.divider.pl16.pr16.pt16.neverScroll.shrinkWrap.builder(2, (_, __) => const PostItem())
-listview.pl16.pr16.pt16.neverScroll.shrinkWrap
-.separated(Divider(color: Colors.red, height: 16.h, thickness: 16.h))
-     .dataBuilder<int>(
-   [1, 2, 3],
-   (_, __, item) => const PostItem()
+  (_, i) => 'child: $i'.text.f30.bold.redAccent.mk,
+  stepBuilder: (_, i) => container.red.p8.child('banner: $i'.text.bold.f20.white.mk),
 )
 ```
-
-![Alt](images/image_5.png)
 
 ### GridView
+
+![GridView](images/image_5.png)
+
 ```dart
 gridview.neverScroll.crossAxisCount3.spacing8.p8.shrinkWrap.builder(
-5,
-(_, __) => _link.image.border2.borderRed.circle.s50.mk,
-),
-gridview.neverScroll.crossAxisCount4.spacing8.p8.shrinkWrap.reverse.builder(
-8,
-(_, __) => _link.image.border2.rounded8.s50.mk,
-),
-
-///set the step widget,every 3 step ,will show a red container,if don't setting the stepBuilder ,even you set the step is useless
-gridview.neverScroll.childWidth50.step4.spacing8.p8.shrinkWrap.builder(
-16,
-(_, __) => _link.image.border2.rounded8.s50.mk,
-stepBuilder: (_, __) => container.rounded8.red.center.child("Ads".text.white.mk),
-), 
+  5,
+  (_, __) => url.image.border2.borderRed.circle.s50.mk,
+)
 ```
 
-# Demo
-> using flutter_tailwind to write the ui code
+## Demo apps
 
-## main_facebook
-![Alt](images/facebook_01.jpg)
-![Alt](images/facebook_02.jpg)
-![Alt](images/facebook_03.jpg)
+All demo screens in [`example/`](example/) are written with flutter_tailwind (`cd example && flutter run`).
 
-## main_wechat
-![Alt](images/wechat.jpg)
+| Facebook | WeChat | Food delivery | Movie |
+|---|---|---|---|
+| ![](images/facebook_01.jpg) | ![](images/wechat.jpg) | ![](images/main_food.jpg) | ![](images/main_movie.jpg) |
 
-## main_food
-![Alt](images/main_food.jpg)
+## More documentation
 
-## main_movie
-![Alt](images/main_movie.jpg)
+- [`doc/AI_REFERENCE.md`](doc/AI_REFERENCE.md) — the authoritative API reference: exact token vocabulary, entry → terminator map, builder → axis matrix. **Writing code with an AI assistant? Point it here.**
+- [`doc/getting-started.md`](doc/getting-started.md) — install, minimal usage, screen adaptation, theme color
+- [`doc/patterns/screen-adaptation.md`](doc/patterns/screen-adaptation.md) — `SizeAdapter` setup
+- [`doc/patterns/spacing.md`](doc/patterns/spacing.md) — `spacing*` vs manual spacers
+- [`CHANGELOG.md`](CHANGELOG.md) — release notes and v1 → v2 migration
+
+> This library does **not** use `build_runner`. The `.g.dart` files under `lib/src/` are hand-written `part` files.
+
+## License
+
+[BSD-3-Clause](LICENSE)

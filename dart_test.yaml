@@ -1,3 +1,5 @@
 tags:
   golden:
     skip: "Golden tests are local-only; run with `flutter test --tags golden`"
+  readme:
+    skip: "Generates README comparison images; run with `tool/gen_readme_compare.sh`"
